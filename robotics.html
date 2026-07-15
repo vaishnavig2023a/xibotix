@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="XIBOTIX — A deep-tech company building humanoid robots and rehabilitation devices from one shared engineering core.">
+    <title>XIBOTIX — Humanoid Robotics &amp; Rehabilitation Devices</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080C10;
+            --bg2: #0C1118;
+            --panel: #111720;
+            --panel2: #151C27;
+            --line: #1E2733;
+            --line2: #263040;
+            --text: #E8ECF2;
+            --muted: #7A8899;
+            --dim: #4A5568;
+            --robo: #38C8FF;
+            --robo-dim: rgba(56, 200, 255, 0.08);
+            --robo-glow: rgba(56, 200, 255, 0.25);
+            --rehab: #F5A623;
+            --rehab-dim: rgba(245, 166, 35, 0.08);
+            --rehab-glow: rgba(245, 166, 35, 0.25);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .wrap-sm {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* NAV */
+        .nav-outer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(8, 12, 16, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--line);
+            transition: var(--transition);
+        }
+
+        .nav-outer.scrolled {
+            background: rgba(8, 12, 16, 0.95);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--robo), var(--rehab));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links a {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--panel);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--line2);
+            color: var(--muted);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--robo);
+            color: var(--robo);
+            background: var(--robo-dim);
+        }
+
+        .btn-robo {
+            background: var(--robo);
+            color: #050810;
+        }
+
+        .btn-robo:hover {
+            background: #5BD3FF;
+            box-shadow: 0 8px 24px var(--robo-glow);
+        }
+
+        .btn-rehab {
+            background: var(--rehab);
+            color: #0a0700;
+        }
+
+        .btn-rehab:hover {
+            background: #FFB830;
+            box-shadow: 0 8px 24px var(--rehab-glow);
+        }
+
+        .btn-outline-robo {
+            background: var(--robo-dim);
+            border: 1px solid rgba(56, 200, 255, 0.3);
+            color: var(--robo);
+        }
+
+        .btn-outline-robo:hover {
+            background: rgba(56, 200, 255, 0.15);
+            box-shadow: 0 4px 16px var(--robo-glow);
+        }
+
+        .btn-outline-rehab {
+            background: var(--rehab-dim);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            color: var(--rehab);
+        }
+
+        .btn-outline-rehab:hover {
+            background: rgba(245, 166, 35, 0.15);
+            box-shadow: 0 4px 16px var(--rehab-glow);
+        }
+
+        .nav-hamburger {
+            display: none;
+            background: none;
+            border: 1px solid var(--line2);
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .nav-mobile {
+            display: none;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 40px 100px;
+        }
+
+        #particles-canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 920px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line2);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--robo);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(44px, 7vw, 86px);
+            font-weight: 800;
+            letter-spacing: -2.5px;
+            line-height: 1.0;
+            margin-bottom: 28px;
+            animation: fadeUp 0.9s 0.1s ease both;
+        }
+
+        .word-robo {
+            color: var(--robo);
+        }
+
+        .word-rehab {
+            color: var(--rehab);
+        }
+
+        .hero-sub {
+            font-size: clamp(15px, 1.8vw, 19px);
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 44px;
+            font-weight: 400;
+            line-height: 1.75;
+            animation: fadeUp 1s 0.2s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 1s 0.3s ease both;
+        }
+
+        .hero-actions .btn {
+            padding: 13px 28px;
+            font-size: 15px;
+        }
+
+        .domain-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 2;
+            background: linear-gradient(to right, var(--robo) 0%, var(--robo) 50%, var(--rehab) 50%, var(--rehab) 100%);
+            opacity: 0.5;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 2;
+            animation: fadeUp 1s 0.7s ease both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--dim), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* SHOWCASE */
+        .showcase {
+            padding: 100px 0;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .showcase-header h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .showcase-header p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .domain-card {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            position: relative;
+            transition: var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .domain-card.robo:hover {
+            border-color: rgba(56, 200, 255, 0.4);
+            box-shadow: 0 40px 80px rgba(56, 200, 255, 0.12);
+        }
+
+        .domain-card.rehab:hover {
+            border-color: rgba(245, 166, 35, 0.4);
+            box-shadow: 0 40px 80px rgba(245, 166, 35, 0.12);
+        }
+
+        .domain-img {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+        }
+
+        .domain-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .robo .domain-img img {
+            object-position: center 22%;
+        }
+
+        .rehab .domain-img img {
+            object-position: center 38%;
+        }
+
+        .domain-card:hover .domain-img img {
+            transform: scale(1.07);
+        }
+
+        .domain-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 12, 16, 0.95) 0%, rgba(8, 12, 16, 0.25) 50%, transparent 100%);
+        }
+
+        .domain-img-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid;
+            backdrop-filter: blur(12px);
+        }
+
+        .robo .domain-img-tag {
+            color: var(--robo);
+            border-color: rgba(56, 200, 255, 0.4);
+            background: rgba(56, 200, 255, 0.1);
+        }
+
+        .rehab .domain-img-tag {
+            color: var(--rehab);
+            border-color: rgba(245, 166, 35, 0.4);
+            background: rgba(245, 166, 35, 0.1);
+        }
+
+        .domain-img-num {
+            position: absolute;
+            bottom: 18px;
+            right: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--dim);
+            letter-spacing: 1px;
+        }
+
+        .domain-body {
+            padding: 36px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .domain-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .robo .domain-eyebrow {
+            color: var(--robo);
+        }
+
+        .rehab .domain-eyebrow {
+            color: var(--rehab);
+        }
+
+        .domain-body h3 {
+            font-size: clamp(20px, 2vw, 27px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+
+        .domain-body>p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .domain-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .feature-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .robo .feature-dot {
+            background: var(--robo);
+        }
+
+        .rehab .feature-dot {
+            background: var(--rehab);
+        }
+
+        .domain-body .btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        /* STATS */
+        .stats-strip {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: var(--bg2);
+        }
+
+        .stats-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .stat-cell {
+            padding: 44px 40px;
+            border-right: 1px solid var(--line);
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-cell:last-child {
+            border-right: none;
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(34px, 4vw, 50px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-num sup {
+            font-size: 0.55em;
+            font-weight: 500;
+        }
+
+        .stat-cell:nth-child(odd) .stat-num {
+            color: var(--robo);
+        }
+
+        .stat-cell:nth-child(even) .stat-num {
+            color: var(--rehab);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .stat-tag {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--dim);
+            white-space: nowrap;
+        }
+
+        /* DEEP DIVE */
+        .deep-dive {
+            padding: 112px 0;
+        }
+
+        .deep-robo {
+            background: linear-gradient(160deg, #0A1520 0%, var(--bg) 65%);
+        }
+
+        .deep-rehab {
+            background: linear-gradient(200deg, #120E08 0%, var(--bg) 65%);
+        }
+
+        .deep-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .deep-visual {
+            position: relative;
+        }
+
+        .deep-img-frame {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            position: relative;
+            aspect-ratio: 4/3;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .deep-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .deep-robo .deep-img-frame img {
+            object-position: center 22%;
+        }
+
+        .deep-rehab .deep-img-frame img {
+            object-position: center 40%;
+        }
+
+        .deep-img-glow {
+            position: absolute;
+            inset: -40px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(60px);
+            opacity: 0.18;
+        }
+
+        .deep-robo .deep-img-glow {
+            background: var(--robo);
+        }
+
+        .deep-rehab .deep-img-glow {
+            background: var(--rehab);
+        }
+
+        .spec-float {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(17, 23, 32, 0.9);
+            border: 1px solid var(--line2);
+            border-radius: 12px;
+            padding: 10px 16px;
+            backdrop-filter: blur(16px);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .spec-float-1 {
+            bottom: -22px;
+            left: -22px;
+        }
+
+        .spec-float-2 {
+            top: -18px;
+            right: -18px;
+        }
+
+        .spec-float-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .deep-robo .spec-float-icon {
+            background: var(--robo-dim);
+        }
+
+        .deep-rehab .spec-float-icon {
+            background: var(--rehab-dim);
+        }
+
+        .spec-float-val {
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1.2;
+        }
+
+        .deep-robo .spec-float-val {
+            color: var(--robo);
+        }
+
+        .deep-rehab .spec-float-val {
+            color: var(--rehab);
+        }
+
+        .spec-float-label {
+            color: var(--muted);
+            font-size: 10.5px;
+        }
+
+        .deep-robo .section-tag {
+            color: var(--robo);
+        }
+
+        .deep-rehab .section-tag {
+            color: var(--rehab);
+        }
+
+        .deep-text h2 {
+            font-size: clamp(28px, 3.2vw, 42px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .deep-text>p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: var(--panel);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            border-color: var(--line2);
+            transform: translateX(4px);
+        }
+
+        .deep-robo .feature-item:hover {
+            border-color: rgba(56, 200, 255, 0.25);
+        }
+
+        .deep-rehab .feature-item:hover {
+            border-color: rgba(245, 166, 35, 0.25);
+        }
+
+        .fi-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .deep-robo .fi-icon {
+            background: var(--robo-dim);
+        }
+
+        .deep-rehab .fi-icon {
+            background: var(--rehab-dim);
+        }
+
+        .fi-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .fi-text p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .deep-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .spec-pill {
+            text-align: center;
+            padding: 18px 10px;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: var(--panel);
+        }
+
+        .spec-pill .val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .deep-robo .spec-pill .val {
+            color: var(--robo);
+        }
+
+        .deep-rehab .spec-pill .val {
+            color: var(--rehab);
+        }
+
+        .spec-pill .lbl {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .deep-cta-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* CARDS */
+        .cards-section {
+            padding: 96px 0;
+        }
+
+        .cards-alt {
+            background: var(--bg2);
+        }
+
+        .cards-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 52px;
+            flex-wrap: wrap;
+        }
+
+        .cards-header h2 {
+            font-size: clamp(24px, 3vw, 38px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+        }
+
+        .cards-header p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 360px;
+        }
+
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card-item {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: var(--transition-slow);
+        }
+
+        .card-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .robo-section .card-item:hover {
+            border-color: rgba(56, 200, 255, 0.35);
+            box-shadow: 0 24px 60px rgba(56, 200, 255, 0.08);
+        }
+
+        .rehab-section .card-item:hover {
+            border-color: rgba(245, 166, 35, 0.35);
+            box-shadow: 0 24px 60px rgba(245, 166, 35, 0.08);
+        }
+
+        .card-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .robo-section .card-icon-wrap {
+            background: var(--robo-dim);
+        }
+
+        .rehab-section .card-icon-wrap {
+            background: var(--rehab-dim);
+        }
+
+        .card-item h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-item p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CONVERGENCE */
+        .converge {
+            padding: 120px 0;
+            text-align: center;
+            background: radial-gradient(ellipse at 25% 50%, rgba(56, 200, 255, 0.04) 0%, transparent 55%), radial-gradient(ellipse at 75% 50%, rgba(245, 166, 35, 0.04) 0%, transparent 55%), var(--bg);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .converge-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .converge-badge-line {
+            width: 60px;
+            height: 1px;
+        }
+
+        .converge-badge-line.robo {
+            background: linear-gradient(to right, transparent, var(--robo));
+        }
+
+        .converge-badge-line.rehab {
+            background: linear-gradient(to left, transparent, var(--rehab));
+        }
+
+        .converge-badge-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .converge h2 {
+            font-size: clamp(30px, 5vw, 60px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            max-width: 860px;
+            margin: 0 auto 24px;
+        }
+
+        .g-robo {
+            color: var(--robo);
+        }
+
+        .g-rehab {
+            color: var(--rehab);
+        }
+
+        .converge>.wrap>p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 560px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        .converge-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pillar {
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: var(--panel);
+            transition: var(--transition);
+        }
+
+        .pillar:hover {
+            border-color: var(--line2);
+            transform: translateY(-4px);
+        }
+
+        .pillar-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .pillar h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .pillar p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 96px 0;
+            background: var(--bg2);
+        }
+
+        .testimonials h2 {
+            font-size: clamp(26px, 3.5vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .testi-card {
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: var(--panel);
+            transition: var(--transition);
+        }
+
+        .testi-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .robo-testi:hover {
+            border-color: rgba(56, 200, 255, 0.3);
+        }
+
+        .rehab-testi:hover {
+            border-color: rgba(245, 166, 35, 0.3);
+        }
+
+        .testi-quote {
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 28px;
+            font-style: italic;
+            opacity: 0.9;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .testi-quote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -8px;
+            font-size: 52px;
+            line-height: 1;
+            opacity: 0.15;
+            font-style: normal;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .robo-testi .testi-avatar {
+            background: var(--robo-dim);
+            color: var(--robo);
+            border: 1px solid rgba(56, 200, 255, 0.3);
+        }
+
+        .rehab-testi .testi-avatar {
+            background: var(--rehab-dim);
+            color: var(--rehab);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+        }
+
+        .testi-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .testi-role {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .testi-domain {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid;
+        }
+
+        .robo-testi .testi-domain {
+            color: var(--robo);
+            border-color: rgba(56, 200, 255, 0.3);
+            background: var(--robo-dim);
+        }
+
+        .rehab-testi .testi-domain {
+            color: var(--rehab);
+            border-color: rgba(245, 166, 35, 0.3);
+            background: var(--rehab-dim);
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #0A1520 0%, var(--bg) 40%, #120E08 100%);
+            border-top: 1px solid var(--line);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(32px, 5vw, 58px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 500px;
+            margin: 0 auto 44px;
+            line-height: 1.75;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--line);
+            background: var(--bg2);
+            padding: 72px 0 40px;
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 56px;
+        }
+
+        .foot-brand p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.75;
+            max-width: 280px;
+            margin-top: 16px;
+        }
+
+        .foot-col h5 {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-bottom: 18px;
+        }
+
+        .foot-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .foot-col a:hover {
+            color: var(--text);
+        }
+
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--dim);
+        }
+
+        .foot-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .foot-bottom-links a {
+            color: var(--dim);
+            transition: var(--transition);
+        }
+
+        .foot-bottom-links a:hover {
+            color: var(--muted);
+        }
+
+        .foot-dual {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .foot-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .foot-dot.robo {
+            background: var(--robo);
+        }
+
+        .foot-dot.rehab {
+            background: var(--rehab);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .d1 {
+            transition-delay: 0.1s;
+        }
+
+        .d2 {
+            transition-delay: 0.2s;
+        }
+
+        .d3 {
+            transition-delay: 0.3s;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .deep-inner {
+                gap: 52px;
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .wrap,
+            .wrap-sm {
+                padding: 0 24px;
+            }
+
+            .domain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deep-inner {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .deep-rehab .deep-text {
+                order: -1;
+            }
+
+            .cards-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-cell:nth-child(2) {
+                border-right: none;
+            }
+
+            .converge-pillars {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .nav-mobile.open {
+                display: flex;
+                flex-direction: column;
+                padding: 12px 20px 20px;
+                border-top: 1px solid var(--line);
+                gap: 4px;
+            }
+
+            .nav-mobile a {
+                padding: 12px 8px;
+                font-size: 15px;
+                color: var(--muted);
+                border-radius: 8px;
+                display: block;
+            }
+
+            .nav-mobile a:hover {
+                background: var(--panel);
+                color: var(--text);
+            }
+
+            .nav-mobile .btn {
+                margin-top: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 100px 20px 80px;
+            }
+
+            .hero-title {
+                letter-spacing: -1.5px;
+            }
+
+            .domain-img {
+                height: 240px;
+            }
+
+            .domain-body {
+                padding: 24px;
+            }
+
+            .cards-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-cell {
+                padding: 28px 16px;
+            }
+
+            .spec-float {
+                display: none;
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .foot-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            /* ---------- SIMULATOR SECTION ---------- */
+            .sim-section {
+                padding: 96px 0;
+                background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+                border-top: 1px solid var(--line);
+            }
+
+            .sim-container {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: var(--radius-xl);
+                overflow: hidden;
+                box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+                transition: var(--transition);
+            }
+
+            .sim-container.mode-robo {
+                border-color: rgba(56, 200, 255, 0.25);
+                box-shadow: 0 32px 80px rgba(56, 200, 255, 0.05);
+            }
+
+            .sim-container.mode-rehab {
+                border-color: rgba(245, 166, 35, 0.25);
+                box-shadow: 0 32px 80px rgba(245, 166, 35, 0.05);
+            }
+
+            .sim-tabs {
+                display: flex;
+                border-bottom: 1px solid var(--line);
+                background: var(--bg2);
+            }
+
+            .sim-tab {
+                flex: 1;
+                padding: 22px;
+                font-family: var(--font-display);
+                font-size: 16px;
+                font-weight: 600;
+                background: none;
+                border: none;
+                color: var(--muted);
+                border-bottom: 2px solid transparent;
+                transition: var(--transition);
+                text-align: center;
+            }
+
+            .sim-tab:hover {
+                color: var(--text);
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .sim-tab.active {
+                color: var(--text);
+            }
+
+            .sim-container.mode-robo .sim-tab.active {
+                border-color: var(--robo);
+                background: rgba(56, 200, 255, 0.03);
+            }
+
+            .sim-container.mode-rehab .sim-tab.active {
+                border-color: var(--rehab);
+                background: rgba(245, 166, 35, 0.03);
+            }
+
+            .sim-grid {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+            }
+
+            .sim-controls {
+                padding: 40px;
+                border-right: 1px solid var(--line);
+            }
+
+            .sim-controls h3 {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 28px;
+            }
+
+            .control-group {
+                margin-bottom: 28px;
+            }
+
+            .control-group label {
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 10px;
+                font-family: var(--font-mono);
+            }
+
+            .control-group input[type="range"] {
+                width: 100%;
+                -webkit-appearance: none;
+                background: var(--line);
+                height: 6px;
+                border-radius: 3px;
+                outline: none;
+            }
+
+            .control-group input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: var(--transition);
+            }
+
+            .sim-container.mode-robo .control-group input[type="range"]::-webkit-slider-thumb {
+                background: var(--robo);
+                box-shadow: 0 0 10px var(--robo);
+            }
+
+            .sim-container.mode-rehab .control-group input[type="range"]::-webkit-slider-thumb {
+                background: var(--rehab);
+                box-shadow: 0 0 10px var(--rehab);
+            }
+
+            .control-info {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 8px;
+                line-height: 1.4;
+            }
+
+            .sim-display {
+                padding: 40px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background: var(--panel2);
+            }
+
+            .sim-display-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 24px;
+            }
+
+            .sim-status {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-family: var(--font-mono);
+                font-size: 11px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .sim-status-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                position: relative;
+            }
+
+            .sim-container.mode-robo .sim-status-dot {
+                background: var(--robo);
+                box-shadow: 0 0 8px var(--robo);
+            }
+
+            .sim-container.mode-rehab .sim-status-dot {
+                background: var(--rehab);
+                box-shadow: 0 0 8px var(--rehab);
+            }
+
+            .sim-chart-wrap {
+                background: #06090e;
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 20px;
+                position: relative;
+                margin-bottom: 28px;
+                overflow: hidden;
+            }
+
+            .sim-chart-wrap::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+                background-size: 100% 4px, 6px 100%;
+                pointer-events: none;
+            }
+
+            #telemetry-canvas {
+                width: 100%;
+                height: 140px;
+                display: block;
+            }
+
+            .sim-metrics {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .sim-metric-card {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .sim-metric-card .lbl {
+                font-size: 11px;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 6px;
+            }
+
+            .sim-metric-card .val {
+                font-family: var(--font-mono);
+                font-size: 20px;
+                font-weight: 600;
+            }
+
+            .sim-container.mode-robo .sim-metric-card .val {
+                color: var(--robo);
+            }
+
+            .sim-container.mode-rehab .sim-metric-card .val {
+                color: var(--rehab);
+            }
+
+            /* SYSTEM LOGS TERMINAL */
+            .sim-terminal {
+                background: #040609;
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 16px;
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--muted);
+                height: 90px;
+                overflow-y: hidden;
+                margin-top: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .terminal-line {
+                display: flex;
+                gap: 8px;
+                line-height: 1.4;
+            }
+
+            .terminal-time {
+                color: var(--dim);
+            }
+
+            .sim-container.mode-robo .terminal-tag {
+                color: var(--robo);
+            }
+
+            .sim-container.mode-rehab .terminal-tag {
+                color: var(--rehab);
+            }
+
+            /* NAV ACTIVE STATE INDICATOR */
+            .nav-links a.active {
+                color: var(--text);
+                background: var(--panel);
+            }
+
+            .nav-links a.active::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 14px;
+                right: 14px;
+                height: 2px;
+                background: linear-gradient(90deg, var(--robo), var(--rehab));
+                border-radius: 2px;
+            }
+
+            .nav-links a {
+                position: relative;
+            }
+
+            /* STEALTH SWITCHER */
+            .theme-toggle-btn {
+                background: none;
+                border: 1px solid var(--line2);
+                color: var(--muted);
+                width: 38px;
+                height: 38px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                transition: var(--transition);
+            }
+
+            .theme-toggle-btn:hover {
+                border-color: var(--robo);
+                color: var(--text);
+                background: var(--panel);
+            }
+
+            body.stealth-mode {
+                --robo: #A0AEC0;
+                --rehab: #CBD5E0;
+                --robo-dim: rgba(255, 255, 255, 0.05);
+                --rehab-dim: rgba(255, 255, 255, 0.05);
+                --robo-glow: rgba(255, 255, 255, 0.1);
+                --rehab-glow: rgba(255, 255, 255, 0.1);
+            }
+
+            body.stealth-mode .logo-icon {
+                background: linear-gradient(135deg, #718096, #4A5568);
+            }
+
+            @media (max-width: 900px) {
+                .sim-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .sim-controls {
+                    border-right: none;
+                    border-bottom: 1px solid var(--line);
+                    padding: 28px;
+                }
+
+                .sim-display {
+                    padding: 28px;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <div class="nav-outer" id="navbar">
+        <nav>
+            <div class="nav-logo">
+                <div class="logo-icon">⚡</div>
+                <span>XIBOTIX</span>
+            </div>
+            <div class="nav-links">
+                <a href="#showcase">Overview</a>
+                <a href="#robotics">Robotics</a>
+                <a href="#rehab">Rehabilitation</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-cta">
+                <a href="#contact" class="btn btn-ghost">Contact</a>
+                <a href="#showcase" class="btn btn-robo">Explore ↗</a>
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Stealth/Glow Mode"
+                    aria-label="Toggle Mode">🌓</button>
+            </div>
+            <button class="nav-hamburger" id="menuToggle" aria-label="Open menu">☰</button>
+        </nav>
+        <div class="nav-mobile" id="mobileMenu">
+            <a href="#showcase">Overview</a>
+            <a href="#robotics">Robotics</a>
+            <a href="#rehab">Rehabilitation</a>
+            <a href="#about">About</a>
+            <a href="#contact" class="btn btn-outline-robo">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Deep-Tech · Est. 2021 · Building the Future of Motion
+            </div>
+            <h1 class="hero-title">
+                <span class="word-robo">Robotics</span> &amp; <span class="word-rehab">Rehabilitation</span><br>
+                <span style="font-size:0.72em; font-weight:300; letter-spacing:0px; opacity:0.65;">from one engineering
+                    core.</span>
+            </h1>
+            <p class="hero-sub">XIBOTIX applies the same actuation, sensing, and control expertise to humanoid robots
+                and rehabilitation devices — because both are ultimately about extending and restoring human movement.
+            </p>
+            <div class="hero-actions">
+                <a href="#robotics" class="btn btn-robo">Humanoid Robotics ↗</a>
+                <a href="#rehab" class="btn btn-rehab">Rehabilitation Devices ↗</a>
+                <a href="#about" class="btn btn-ghost">Our Story</a>
+            </div>
+        </div>
+        <div class="domain-bar"></div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            <span>scroll</span>
+        </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="showcase" id="showcase">
+        <div class="wrap">
+            <div class="showcase-header reveal">
+                <div class="section-tag">Two Domains · One Vision</div>
+                <h2>Equal innovation.<br>Equal impact.</h2>
+                <p>Two technologies, developed with the same engineering rigour, each changing lives in a different way.
+                </p>
+            </div>
+            <div class="domain-grid">
+                <div class="domain-card robo reveal reveal-left">
+                    <div class="domain-img">
+                        <img src="C:/Users/gelli/.gemini/antigravity-ide/brain/09d37938-b8e8-45ce-a016-bdb523054840/robotics_hero_1784113920061.png"
+                            alt="XIBOTIX Humanoid Robot in a high-tech laboratory" loading="lazy">
+                        <div class="domain-img-overlay"></div>
+                        <div class="domain-img-tag">Humanoid Robotics</div>
+                        <div class="domain-img-num">01 / 02</div>
+                    </div>
+                    <div class="domain-body">
+                        <div class="domain-eyebrow">Platform · Gen-3</div>
+                        <h3>Machines that move like they understand us.</h3>
+                        <p>Bipedal humanoid platforms engineered for balance, dexterity, and safe collaboration in human
+                            environments — from warehouses to research labs.</p>
+                        <div class="domain-features">
+                            <div class="feature-row"><span class="feature-dot"></span>28 Degrees of Freedom</div>
+                            <div class="feature-row"><span class="feature-dot"></span>Real-time Vision + LiDAR Fusion
+                            </div>
+                            <div class="feature-row"><span class="feature-dot"></span>Fleet Learning Architecture</div>
+                            <div class="feature-row"><span class="feature-dot"></span>4-Hour Continuous Runtime</div>
+                        </div>
+                        <a href="#robotics" class="btn btn-outline-robo">Explore Robotics ↗</a>
+                    </div>
+                </div>
+                <div class="domain-card rehab reveal reveal-right d1">
+                    <div class="domain-img">
+                        <img src="C:/Users/gelli/.gemini/antigravity-ide/brain/09d37938-b8e8-45ce-a016-bdb523054840/rehabilitation_hero_1784113932632.png"
+                            alt="Patient wearing XIBOTIX exosuit during rehabilitation" loading="lazy">
+                        <div class="domain-img-overlay"></div>
+                        <div class="domain-img-tag">Rehabilitation Devices</div>
+                        <div class="domain-img-num">02 / 02</div>
+                    </div>
+                    <div class="domain-body">
+                        <div class="domain-eyebrow">ExoGait · System</div>
+                        <h3>Recovery, guided by intelligent motion.</h3>
+                        <p>Wearable and clinical rehabilitation systems that adapt to every patient's pace of healing —
+                            trusted by over 40 clinics worldwide and growing.</p>
+                        <div class="domain-features">
+                            <div class="feature-row"><span class="feature-dot"></span>0.9 kg Lightweight Exosuit</div>
+                            <div class="feature-row"><span class="feature-dot"></span>±1° Motion Sensing Accuracy</div>
+                            <div class="feature-row"><span class="feature-dot"></span>Adaptive Therapy Plans</div>
+                            <div class="feature-row"><span class="feature-dot"></span>Live Clinician Dashboard</div>
+                        </div>
+                        <a href="#rehab" class="btn btn-outline-rehab">Explore Rehabilitation ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat-cell reveal">
+                <div class="stat-tag">Robotics</div>
+                <div class="stat-num">28</div>
+                <div class="stat-label">Degrees of Freedom</div>
+            </div>
+            <div class="stat-cell reveal d1">
+                <div class="stat-tag">Rehabilitation</div>
+                <div class="stat-num">40<sup>+</sup></div>
+                <div class="stat-label">Clinics Worldwide</div>
+            </div>
+            <div class="stat-cell reveal d2">
+                <div class="stat-tag">Robotics</div>
+                <div class="stat-num">12<sup>kg</sup></div>
+                <div class="stat-label">Payload Capacity</div>
+            </div>
+            <div class="stat-cell reveal d3">
+                <div class="stat-tag">Rehabilitation</div>
+                <div class="stat-num">±1<sup>°</sup></div>
+                <div class="stat-label">Motion Accuracy</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROBOTICS DEEP DIVE -->
+    <section class="deep-dive deep-robo" id="robotics">
+        <div class="wrap">
+            <div class="deep-inner">
+                <div class="deep-visual reveal-left">
+                    <div class="deep-img-glow"></div>
+                    <div class="deep-img-frame">
+                        <img src="C:/Users/gelli/.gemini/antigravity-ide/brain/09d37938-b8e8-45ce-a016-bdb523054840/robotics_hero_1784113920061.png"
+                            alt="XIBOTIX Gen-3 Humanoid Robot">
+                    </div>
+                    <div class="spec-float spec-float-1">
+                        <div class="spec-float-icon">🦾</div>
+                        <div>
+                            <div class="spec-float-val">40 Nm</div>
+                            <div class="spec-float-label">Peak Joint Torque</div>
+                        </div>
+                    </div>
+                    <div class="spec-float spec-float-2">
+                        <div class="spec-float-icon">🧠</div>
+                        <div>
+                            <div class="spec-float-val">1 kHz</div>
+                            <div class="spec-float-label">Control Loop Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="deep-text reveal-right">
+                    <div class="section-tag">01 — Humanoid Robotics</div>
+                    <h2>Built to work alongside people.</h2>
+                    <p>From warehouse automation to research platforms, our humanoid systems combine precision actuation
+                        with real-time perception — capable of navigating the same environments humans do, safely.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="fi-icon">🤖</div>
+                            <div class="fi-text">
+                                <h4>Bipedal Locomotion</h4>
+                                <p>Dynamic balance control tuned for uneven terrain, stairs, and dense indoor
+                                    environments using model-predictive control at 1 kHz.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon">✋</div>
+                            <div class="fi-text">
+                                <h4>Dexterous Manipulation</h4>
+                                <p>Multi-finger end effectors with 12 tactile sensors and force feedback for
+                                    precision-grade, delicate handling tasks in industrial settings.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon">👁️</div>
+                            <div class="fi-text">
+                                <h4>Real-Time Perception</h4>
+                                <p>Stereo vision + LiDAR sensor fusion for object recognition and safe human-proximity
+                                    operation at all times, day or night.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deep-specs">
+                        <div class="spec-pill reveal">
+                            <div class="val">1.7m</div>
+                            <div class="lbl">Height</div>
+                        </div>
+                        <div class="spec-pill reveal d1">
+                            <div class="val">28</div>
+                            <div class="lbl">DoF</div>
+                        </div>
+                        <div class="spec-pill reveal d2">
+                            <div class="val">4hrs</div>
+                            <div class="lbl">Runtime</div>
+                        </div>
+                    </div>
+                    <div class="deep-cta-row">
+                        <a href="#contact" class="btn btn-robo">Request a Demo</a>
+                        <a href="#about" class="btn btn-ghost">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROBOTICS CARDS -->
+    <section class="cards-section cards-alt robo-section">
+        <div class="wrap">
+            <div class="cards-header reveal">
+                <div>
+                    <div class="section-tag" style="color:var(--robo)">Robotics Capabilities</div>
+                    <h2>Engineered at every joint.</h2>
+                </div>
+                <p>Every subsystem is purpose-built for real-world deployment — not just lab demonstrations.</p>
+            </div>
+            <div class="cards-3">
+                <div class="card-item reveal">
+                    <div class="card-icon-wrap">🌐</div>
+                    <h3>Fleet Learning</h3>
+                    <p>Every unit contributes motion data to a shared model. The whole fleet improves with every task
+                        completed anywhere in the world — continuously, automatically.</p>
+                </div>
+                <div class="card-item reveal d1">
+                    <div class="card-icon-wrap">⚡</div>
+                    <h3>Compliant Actuation</h3>
+                    <p>Series elastic actuators absorb unexpected impacts and maintain safe contact forces when
+                        collaborating directly alongside human workers.</p>
+                </div>
+                <div class="card-item reveal d2">
+                    <div class="card-icon-wrap">🔋</div>
+                    <h3>Modular Battery</h3>
+                    <p>Hot-swappable modular battery system enables near-continuous operation in 24/7 industrial
+                        environments — no downtime, no interruption.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REHAB DEEP DIVE -->
+    <section class="deep-dive deep-rehab" id="rehab">
+        <div class="wrap">
+            <div class="deep-inner">
+                <div class="deep-text reveal-left">
+                    <div class="section-tag">02 — Rehabilitation Devices</div>
+                    <h2>Engineered around the patient's pace.</h2>
+                    <p>Wearable exosuits and clinical assist devices that turn motion data into personalised recovery
+                        plans — adapting in real time to every patient's unique rehabilitation journey.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="fi-icon">🦺</div>
+                            <div class="fi-text">
+                                <h4>Assistive Exosuits</h4>
+                                <p>Lightweight lower-limb exosuits at just 0.9 kg that support gait training for stroke
+                                    and mobility recovery patients without restricting natural movement.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon">📊</div>
+                            <div class="fi-text">
+                                <h4>Motion Analytics</h4>
+                                <p>Sensor-driven tracking of range of motion, stride symmetry, and session progress at
+                                    ±1° accuracy — every movement quantified.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon">🏥</div>
+                            <div class="fi-text">
+                                <h4>Clinician Dashboard</h4>
+                                <p>Session history, recovery trendlines, and regression flags shared securely with the
+                                    entire care team in real time — wherever they are.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deep-specs">
+                        <div class="spec-pill reveal">
+                            <div class="val">0.9kg</div>
+                            <div class="lbl">Weight</div>
+                        </div>
+                        <div class="spec-pill reveal d1">
+                            <div class="val">40+</div>
+                            <div class="lbl">Clinics</div>
+                        </div>
+                        <div class="spec-pill reveal d2">
+                            <div class="val">6hrs</div>
+                            <div class="lbl">Battery</div>
+                        </div>
+                    </div>
+                    <div class="deep-cta-row">
+                        <a href="#contact" class="btn btn-rehab">Clinical Inquiry</a>
+                        <a href="#about" class="btn btn-ghost">Learn More</a>
+                    </div>
+                </div>
+                <div class="deep-visual reveal-right">
+                    <div class="deep-img-glow"></div>
+                    <div class="deep-img-frame">
+                        <img src="C:/Users/gelli/.gemini/antigravity-ide/brain/09d37938-b8e8-45ce-a016-bdb523054840/rehabilitation_hero_1784113932632.png"
+                            alt="Patient using XIBOTIX ExoGait rehabilitation exosuit">
+                    </div>
+                    <div class="spec-float spec-float-1">
+                        <div class="spec-float-icon">⚕️</div>
+                        <div>
+                            <div class="spec-float-val">200 Hz</div>
+                            <div class="spec-float-label">IMU Sampling Rate</div>
+                        </div>
+                    </div>
+                    <div class="spec-float spec-float-2">
+                        <div class="spec-float-icon">📡</div>
+                        <div>
+                            <div class="spec-float-val">Live</div>
+                            <div class="spec-float-label">Wireless Telemetry</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REHAB CARDS -->
+    <section class="cards-section rehab-section">
+        <div class="wrap">
+            <div class="cards-header reveal">
+                <div>
+                    <div class="section-tag" style="color:var(--rehab)">Rehabilitation Capabilities</div>
+                    <h2>Healing, made measurable.</h2>
+                </div>
+                <p>Clinical-grade technology that makes every session count and every improvement visible to the care
+                    team.</p>
+            </div>
+            <div class="cards-3">
+                <div class="card-item reveal">
+                    <div class="card-icon-wrap">🔄</div>
+                    <h3>Adaptive Therapy</h3>
+                    <p>Software that adjusts resistance and difficulty in real time based on patient bioresponse —
+                        personalised therapy, automatically, every single session.</p>
+                </div>
+                <div class="card-item reveal d1">
+                    <div class="card-icon-wrap">🩺</div>
+                    <h3>Pressure Mapping</h3>
+                    <p>Soft, pressure-mapped textile straps monitor foot strike patterns without restricting
+                        circulation, providing gait insight at every step of every session.</p>
+                </div>
+                <div class="card-item reveal d2">
+                    <div class="card-icon-wrap">📈</div>
+                    <h3>Outcome Reporting</h3>
+                    <p>Automated session summaries, insurance-ready progress charts, and milestone alerts delivered to
+                        the care team — reducing administrative burden significantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INTERACTIVE SYSTEM SIMULATOR ===== -->
+    <section class="sim-section" id="simulator">
+        <div class="wrap">
+            <div class="showcase-header reveal">
+                <div class="section-tag" style="color:var(--robo)">Interactive Core</div>
+                <h2>System Configurator &amp; Telemetry</h2>
+                <p>Fine-tune module parameters and observe dynamically generated sensor readings and simulation logs.
+                </p>
+            </div>
+
+            <div class="sim-container mode-robo reveal" id="simContainer">
+                <div class="sim-tabs">
+                    <button class="sim-tab active" id="tabRobo" onclick="switchSimMode('robo')">🤖 Humanoid Robotics
+                        (Gen-3)</button>
+                    <button class="sim-tab" id="tabRehab" onclick="switchSimMode('rehab')">🏥 Rehab Exosuit
+                        (ExoGait)</button>
+                </div>
+
+                <div class="sim-grid">
+                    <!-- Controls Column -->
+                    <div class="sim-controls">
+                        <h3>Parameters</h3>
+
+                        <div class="control-group">
+                            <label>Battery Capacity: <span id="lblBattery">4.0 hrs</span></label>
+                            <input type="range" id="paramBattery" min="2" max="8" step="0.5" value="4"
+                                oninput="runSimulation()">
+                            <div class="control-info">Controls duration of telemetry loop & battery output capacity
+                                weight.</div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Actuation Joints (DoF): <span id="lblJoints">28 joints</span></label>
+                            <input type="range" id="paramJoints" min="12" max="36" step="2" value="28"
+                                oninput="runSimulation()">
+                            <div class="control-info">Degrees of freedom configured on active torque-controlled nodes.
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Perception Loop Rate: <span id="lblRate">1000 Hz</span></label>
+                            <input type="range" id="paramRate" min="200" max="2000" step="100" value="1000"
+                                oninput="runSimulation()">
+                            <div class="control-info">Sensing refresh cycle frequency & feedback latency control.</div>
+                        </div>
+                    </div>
+
+                    <!-- Telemetry Display Column -->
+                    <div class="sim-display">
+                        <div>
+                            <div class="sim-display-header">
+                                <div class="sim-status">
+                                    <span class="sim-status-dot"></span>
+                                    <span>Active Telemetry Feed</span>
+                                </div>
+                                <span class="section-tag" id="simModelLabel"
+                                    style="font-size:10px; padding:2px 8px; border-radius:10px; border:1px solid; color:var(--robo); border-color:rgba(56,200,255,0.3); background:var(--robo-dim);">ROBO_GEN_3</span>
+                            </div>
+
+                            <div class="sim-chart-wrap">
+                                <canvas id="telemetry-canvas" height="140"></canvas>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="sim-metrics">
+                                <div class="sim-metric-card">
+                                    <span class="lbl" id="m1-lbl">Weight</span>
+                                    <span class="val" id="m1-val">52.0 kg</span>
+                                </div>
+                                <div class="sim-metric-card">
+                                    <span class="lbl" id="m2-lbl">Joint Torque</span>
+                                    <span class="val" id="m2-val">40 Nm</span>
+                                </div>
+                                <div class="sim-metric-card">
+                                    <span class="lbl" id="m3-lbl">Max Payload</span>
+                                    <span class="val" id="m3-val">12.0 kg</span>
+                                </div>
+                                <div class="sim-metric-card">
+                                    <span class="lbl" id="m4-lbl">Est. Op Cost</span>
+                                    <span class="val" id="m4-val">$1.40/hr</span>
+                                </div>
+                            </div>
+
+                            <!-- Terminal Output Log -->
+                            <div class="sim-terminal" id="simTerminal">
+                                <!-- Dynamically populated lines -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONVERGENCE / ABOUT -->
+    <section class="converge" id="about">
+        <div class="wrap">
+            <div class="converge-badge reveal">
+                <div class="converge-badge-line robo"></div>
+                <span class="converge-badge-text">Where Both Worlds Converge</span>
+                <div class="converge-badge-line rehab"></div>
+            </div>
+            <h2 class="reveal">One engineering core.<br><span class="g-robo">Precision</span> in motion.<br><span
+                    class="g-rehab">Progress</span> in recovery.</h2>
+            <p class="reveal">XIBOTIX applies the same actuation, sensing, and control expertise to humanoid robots and
+                rehabilitation devices — because both are ultimately about restoring and extending human movement.</p>
+            <div class="converge-pillars">
+                <div class="pillar reveal">
+                    <div class="pillar-icon">⚙️</div>
+                    <h4>Shared Actuation</h4>
+                    <p>The same torque-controlled joints that power our robots provide precise, adaptive assistance in
+                        our exosuits. One platform, two applications.</p>
+                </div>
+                <div class="pillar reveal d1">
+                    <div class="pillar-icon">🔬</div>
+                    <h4>Unified Sensing</h4>
+                    <p>IMU arrays, force sensors, and vision modules developed for robotics are repurposed for
+                        clinical-grade patient monitoring — at a fraction of the cost.</p>
+                </div>
+                <div class="pillar reveal d2">
+                    <div class="pillar-icon">🌐</div>
+                    <h4>Federated Learning</h4>
+                    <p>Fleet data from robots and outcome data from clinics feed a shared model — making both products
+                        smarter over time, together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="wrap">
+            <h2 class="reveal">Trusted by industry and clinics alike.</h2>
+            <div class="testi-grid">
+                <div class="testi-card robo-testi reveal reveal-left">
+                    <div class="testi-quote">Deploying XIBOTIX humanoid units cut repetitive material-handling time on
+                        our floor significantly within the first quarter, without changing our facility layout or
+                        retraining our staff.</div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">RX</div>
+                        <div>
+                            <div class="testi-name">Operations Lead</div>
+                            <div class="testi-role">Industrial Pilot Partner</div>
+                        </div>
+                        <div class="testi-domain">Robotics</div>
+                    </div>
+                </div>
+                <div class="testi-card rehab-testi reveal reveal-right d1">
+                    <div class="testi-quote">Patients using the XIBOTIX exosuit during gait training showed noticeably
+                        faster confidence in unassisted walking compared to our previous standard of care.</div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">RH</div>
+                        <div>
+                            <div class="testi-name">Lead Physiotherapist</div>
+                            <div class="testi-role">Rehabilitation Clinic Partner</div>
+                        </div>
+                        <div class="testi-domain">Rehab</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="wrap-sm">
+            <h2 class="reveal">Ready to move <span style="color:var(--robo)">forward</span>?</h2>
+            <p class="reveal">Whether you are exploring humanoid robotics for industrial deployment or rehabilitation
+                devices for your clinic — let us start a conversation today.</p>
+            <div class="cta-buttons reveal">
+                <a href="mailto:robotics@xibotix.com" class="btn btn-robo">Get in Touch — Robotics ↗</a>
+                <a href="mailto:rehab@xibotix.com" class="btn btn-rehab">Get in Touch — Rehab ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <div class="nav-logo">
+                        <div class="logo-icon">⚡</div>
+                        <span>XIBOTIX</span>
+                    </div>
+                    <p>A deep-tech company building humanoid robots and rehabilitation devices from one shared
+                        engineering core. Headquartered in India.</p>
+                </div>
+                <div class="foot-col">
+                    <h5>Robotics</h5>
+                    <a href="#robotics">Platform Overview</a>
+                    <a href="#robotics">Specifications</a>
+                    <a href="#robotics">Fleet Learning</a>
+                    <a href="#contact">Research Partners</a>
+                </div>
+                <div class="foot-col">
+                    <h5>Rehabilitation</h5>
+                    <a href="#rehab">Device Catalog</a>
+                    <a href="#rehab">Clinical Partners</a>
+                    <a href="#rehab">Motion Analytics</a>
+                    <a href="#contact">Case Studies</a>
+                </div>
+                <div class="foot-col">
+                    <h5>Company</h5>
+                    <a href="#about">About XIBOTIX</a>
+                    <a href="#contact">Careers</a>
+                    <a href="#contact">Press</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 XIBOTIX Technologies. All rights reserved.</span>
+                <div class="foot-dual">
+                    <span class="foot-dot robo"></span>
+                    <span style="font-size:12px; color:var(--muted); margin:0 4px;">Robotics</span>
+                    <span class="foot-dot rehab"></span>
+                    <span style="font-size:12px; color:var(--muted); margin-left:4px;">Rehabilitation</span>
+                </div>
+                <div class="foot-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* === PARTICLE CANVAS === */
+        (function () {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [];
+            let mouse = { x: -9999, y: -9999 };
+
+            function resize() {
+                W = canvas.width = canvas.offsetWidth;
+                H = canvas.height = canvas.offsetHeight;
+            }
+
+            function rand(a, b) { return a + Math.random() * (b - a); }
+
+            function makeParticle() {
+                return {
+                    x: rand(0, W), y: rand(0, H),
+                    vx: rand(-0.25, 0.25), vy: rand(-0.45, -0.08),
+                    size: rand(1, 2.5), alpha: rand(0.12, 0.5),
+                    color: Math.random() > 0.5 ? '56,200,255' : '245,166,35'
+                };
+            }
+
+            function initParticles() {
+                resize();
+                const count = Math.min(Math.floor(W * H / 5500), 150);
+                particles = Array.from({ length: count }, makeParticle);
+            }
+
+            function updateParticle(p) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -10) { p.y = H + 10; p.x = rand(0, W); }
+                if (p.x < 0) p.x = W;
+                if (p.x > W) p.x = 0;
+                const dx = p.x - mouse.x, dy = p.y - mouse.y;
+                const d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 90) { p.x += (dx / d) * 1.8; p.y += (dy / d) * 1.8; }
+            }
+
+            function drawConnections() {
+                const maxD = 130;
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+                        const d = Math.sqrt(dx * dx + dy * dy);
+                        if (d < maxD) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(200,220,240,${(1 - d / maxD) * 0.07})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(p => {
+                    updateParticle(p);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+                    ctx.fill();
+                });
+                drawConnections();
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', initParticles);
+            document.addEventListener('mousemove', e => {
+                const r = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+            });
+
+            initParticles();
+            animate();
+        })();
+
+        /* === NAV SCROLL & SCROLLSPY === */
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section, .sim-section');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            navbar.classList.toggle('scrolled', scrollPos > 50);
+
+            // Scrollspy active class highlighting
+            let currentSectionId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 100;
+                const height = sec.offsetHeight;
+                if (scrollPos >= top && scrollPos < top + height) {
+                    currentSectionId = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }, { passive: true });
+
+        /* === MOBILE MENU === */
+        const toggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        toggle.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            toggle.textContent = open ? '✕' : '☰';
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            toggle.textContent = '☰';
+        }));
+
+        /* === STEALTH / GLOW THEME SWITCHER === */
+        const themeBtn = document.getElementById('themeToggleBtn');
+        themeBtn.addEventListener('click', () => {
+            const isStealth = document.body.classList.toggle('stealth-mode');
+            themeBtn.textContent = isStealth ? '✨' : '🌓';
+            themeBtn.title = isStealth ? "Activate Glow Mode" : "Activate Stealth Mode";
+
+            // Re-run simulation visualizer path to match the updated accent colors
+            runSimulation();
+        });
+
+        /* === INTERACTIVE SYSTEM SIMULATOR LOGIC === */
+        let simMode = 'robo';
+        const simLogs = {
+            robo: [
+                "Balance MPC loop synced at 1000Hz.",
+                "Stereo depth perception sensor frame complete.",
+                "Wrist tactile array recalibrating... OK.",
+                "LiDAR map fusion stream connected successfully.",
+                "Warning: Minor joint friction warning at Joint-L3.",
+                "Bipedal path planning model optimized in 0.8ms.",
+                "CoM (Center of Mass) translation vector verified.",
+                "Fleet learning network packet transmitted."
+            ],
+            rehab: [
+                "Exosuit IMU telemetry stream active (200Hz).",
+                "Gait bioresponse calibration checklist: COMPLETE.",
+                "Muscle activity assist algorithm engaged (active mode).",
+                "Pressure sensor matrix reading: balanced heel strike.",
+                "System check: compliance actuation nodes OK.",
+                "Clinician real-time dashboard telemetry sending...",
+                "Adaptive resistance load motor temp: nominal (34°C).",
+                "Battery level status reporting: healthy discharge rate."
+            ]
+        };
+
+        function switchSimMode(mode) {
+            simMode = mode;
+            const container = document.getElementById('simContainer');
+            const btnRobo = document.getElementById('tabRobo');
+            const btnRehab = document.getElementById('tabRehab');
+            const label = document.getElementById('simModelLabel');
+
+            // Update UI classes
+            container.className = `sim-container mode-${mode} reveal visible`;
+            if (mode === 'robo') {
+                btnRobo.classList.add('active');
+                btnRehab.classList.remove('active');
+                label.textContent = "ROBO_GEN_3";
+                label.style.color = "var(--robo)";
+                label.style.borderColor = "rgba(56,200,255,0.3)";
+                label.style.background = "var(--robo-dim)";
+
+                // Set default sliders
+                document.getElementById('paramBattery').value = 4;
+                document.getElementById('paramJoints').min = 12;
+                document.getElementById('paramJoints').max = 36;
+                document.getElementById('paramJoints').value = 28;
+                document.getElementById('paramRate').min = 200;
+                document.getElementById('paramRate').max = 2000;
+                document.getElementById('paramRate').value = 1000;
+            } else {
+                btnRehab.classList.add('active');
+                btnRobo.classList.remove('active');
+                label.textContent = "REHAB_EXOGAIT";
+                label.style.color = "var(--rehab)";
+                label.style.borderColor = "rgba(245,166,35,0.3)";
+                label.style.background = "var(--rehab-dim)";
+
+                // Set default sliders
+                document.getElementById('paramBattery').value = 6;
+                document.getElementById('paramJoints').min = 4;
+                document.getElementById('paramJoints').max = 16;
+                document.getElementById('paramJoints').value = 8;
+                document.getElementById('paramRate').min = 100;
+                document.getElementById('paramRate').max = 500;
+                document.getElementById('paramRate').value = 200;
+            }
+
+            runSimulation();
+        }
+
+        function runSimulation() {
+            const battery = parseFloat(document.getElementById('paramBattery').value);
+            const joints = parseInt(document.getElementById('paramJoints').value);
+            const rate = parseInt(document.getElementById('paramRate').value);
+
+            // Update slider labels
+            document.getElementById('lblBattery').textContent = battery.toFixed(1) + " hrs";
+            document.getElementById('lblJoints').textContent = joints + " joints";
+            document.getElementById('lblRate').textContent = rate + " Hz";
+
+            // Update Metrics
+            if (simMode === 'robo') {
+                document.getElementById('m1-lbl').textContent = "Total Weight";
+                document.getElementById('m1-val').textContent = (joints * 1.6 + battery * 1.5).toFixed(1) + " kg";
+
+                document.getElementById('m2-lbl').textContent = "Peak Torque";
+                document.getElementById('m2-val').textContent = (joints * 1.2 + rate * 0.01).toFixed(0) + " Nm";
+
+                document.getElementById('m3-lbl').textContent = "Max Payload";
+                document.getElementById('m3-val').textContent = (joints * 0.3 + battery * 0.6).toFixed(1) + " kg";
+
+                document.getElementById('m4-lbl').textContent = "Est. Op Cost";
+                document.getElementById('m4-val').textContent = "$" + (joints * 0.04 + rate * 0.0003).toFixed(2) + "/hr";
+            } else {
+                document.getElementById('m1-lbl').textContent = "Device Weight";
+                document.getElementById('m1-val').textContent = (joints * 0.08 + battery * 0.05).toFixed(2) + " kg";
+
+                document.getElementById('m2-lbl').textContent = "Assist Torque";
+                document.getElementById('m2-val').textContent = (joints * 2.8 + rate * 0.02).toFixed(0) + " Nm";
+
+                document.getElementById('m3-lbl').textContent = "Active Support";
+                document.getElementById('m3-val').textContent = (joints * 4.0).toFixed(0) + " kgf";
+
+                document.getElementById('m4-lbl').textContent = "Symmetry Index";
+                document.getElementById('m4-val').textContent = (99.9 - (100 / rate)).toFixed(1) + "%";
+            }
+
+            // Trigger system log update
+            updateTerminalLogs();
+        }
+
+        // Generate animated/rolling terminal system logs
+        function updateTerminalLogs() {
+            const terminal = document.getElementById('simTerminal');
+            terminal.innerHTML = '';
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            const list = simLogs[simMode];
+
+            // Pick random subset of logs to show
+            for (let i = 0; i < 3; i++) {
+                const line = document.createElement('div');
+                line.className = 'terminal-line';
+
+                const time = document.createElement('span');
+                time.className = 'terminal-time';
+                time.textContent = `[${timeStr}]`;
+
+                const tag = document.createElement('span');
+                tag.className = 'terminal-tag';
+                tag.textContent = simMode === 'robo' ? '[ROBO]' : '[REHAB]';
+
+                const text = document.createElement('span');
+                text.textContent = list[(Math.floor(Math.random() * list.length))];
+
+                line.appendChild(time);
+                line.appendChild(tag);
+                line.appendChild(text);
+                terminal.appendChild(line);
+            }
+        }
+
+        // Render dynamic signal charts on canvas (Telemetry Oscilloscope)
+        (function initTelemetryCanvas() {
+            const canvas = document.getElementById('telemetry-canvas');
+            const ctx = canvas.getContext('2d');
+            let offset = 0;
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = 140;
+            }
+
+            function drawWaveform() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw grid lines
+                ctx.strokeStyle = '#111720';
+                ctx.lineWidth = 0.5;
+                for (let x = 0; x < canvas.width; x += 40) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+                }
+                for (let y = 0; y < canvas.height; y += 30) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+                }
+
+                // Set dynamic line styling based on active mode
+                const accentColor = simMode === 'robo' ? '#38C8FF' : '#F5A623';
+                ctx.strokeStyle = accentColor;
+                ctx.shadowColor = accentColor;
+                ctx.shadowBlur = document.body.classList.contains('stealth-mode') ? 0 : 8;
+                ctx.lineWidth = 2.5;
+
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = 0;
+                    if (simMode === 'robo') {
+                        // Robotics mode uses sharp, digital corrections / bipedal balance steps
+                        y = (canvas.height / 2) +
+                            Math.sin((x + offset) * 0.03) * 20 +
+                            Math.sin((x + offset) * 0.1) * 8 +
+                            (Math.sin((x + offset) * 0.005) > 0 ? 12 : -12);
+                    } else {
+                        // Rehabilitation mode uses continuous, smooth sinusoidal gait rhythm loops
+                        y = (canvas.height / 2) +
+                            Math.sin((x + offset) * 0.02) * 32 * Math.cos((x + offset) * 0.004);
+                    }
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0; // Reset shadow
+
+                offset += simMode === 'robo' ? 2 : 1.2;
+                requestAnimationFrame(drawWaveform);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            drawWaveform();
+        })();
+
+        // Automatically initialize the configurator
+        switchSimMode('robo');
+
+        /* === SCROLL REVEAL === */
+        const revEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            revEls.forEach(el => io.observe(el));
+        } else {
+            revEls.forEach(el => el.classList.add('visible'));
+        }
+    </script>
+</body>
+
+</html>
